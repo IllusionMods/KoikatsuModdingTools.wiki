@@ -2,7 +2,7 @@ This guide will walk you through the process of creating a mod using KoikatsuMod
 
 First, you want to download Unity and the KoikatsuModdingTools project files.
 1. Download [Unity 5.6.2](https://unity3d.com/get-unity/download/archive) which is the version that Koikatsu uses.
-2. Download the repository by clicking the green "Clone or download" button on Github, up in the top right.
+2. Download the repository by clicking the green "Clone or download" button on Github, up in the top right of the main project page.
 3. Open the project in Unity.
 
 Once you've opened it you should see an Examples folder and a Mods folder. The Examples folder contains example projects for several different types of mods which will be useful after learning the basics from this walkthrough.
@@ -65,6 +65,33 @@ Now that everything is properly configured, drag and drop the the object from th
 
 ![Step 14](https://github.com/IllusionMods/KoikatsuModdingTools/blob/master/Wiki%20Content/ItemPortingGuide/14.png)
 
-Accessories should have a thumbnail which will appear in the character maker. This one is just an image with the word Example on it, but yours should contain an image of your item. Later on once your get the object in to the character maker you can screenshot it and edit the thumbnail image.
+Accessories should have a thumbnail which will appear in the character maker. This one is just an image with the word Example on it, but yours should contain an image of your item. Later on once your get the object in to the character maker you can screenshot it and edit the thumbnail image. As with the prefab object, the thumbnail should be assigned to an asset bundle. You can assign it to the same asset bundle or another asset bundle just for thumbnails.
 
 ![Step 15](https://github.com/IllusionMods/KoikatsuModdingTools/blob/master/Wiki%20Content/ItemPortingGuide/15.png)
+
+Next you need a list file which will indicate to the game what type of item this is and where to add it. Create a .csv file inside a folder at List/Maker, or copy the one from the accessory example project to your mod and edit it. The exact contents of this list are outside the scope of this guide, check the guides on the BepisPlugins wiki for more details.
+https://github.com/IllusionMods/BepisPlugins/wiki/1-Introduction-to-zipmod-format#lists
+https://github.com/IllusionMods/BepisPlugins/wiki/2-How-to-create-a-simple-zipmod#step-4-creating-the-list
+
+The MainAB is the AssetBundle you assigned the prefab to, the MainData is the name of the prefab. ThumbAB is the AssetBundle the thumbnail is assigned to, ThumbTex is the name of the image.
+
+![Step 16](https://github.com/IllusionMods/KoikatsuModdingTools/blob/master/Wiki%20Content/ItemPortingGuide/16.png)
+
+Finally, it's time to build the mod. Click Window->AssetBundle Browser and on that window click Build. I have mine docked next to the Hierarchy for easy access. Fill in the Koikatsu Path with the path of your Koikatsu install, this is required since during the build process the shaders from the original game files will be injected in to the asset bundles that have been built. Click Build Asset Bundles and Unity will compile all of your assets in to the AssetBundle they've been assigned to. Once that has finished, click Build Zipmod and these AssetBundles will be zipped up along with the list files an manifest.xml. If you have Copy Mods checked, this .zipmod file will be copied directly in to your mods folder so you can just launch the game to see your mod in action.
+
+![Step 17](https://github.com/IllusionMods/KoikatsuModdingTools/blob/master/Wiki%20Content/ItemPortingGuide/17.png)
+
+If all goes well you should be able to find your item in game.
+
+![Step 18](https://github.com/IllusionMods/KoikatsuModdingTools/blob/master/Wiki%20Content/ItemPortingGuide/18.png)
+
+## Troubleshooting
+Most likely something will go wrong, unfortunately. There's a lot to learn when it comes to modding.
+
+* If your item doesn't show in the list make sure you have the proper category number in your list file
+* If the item shoes in the list but doesn't show up when selected make sure the prefab has been assigned to an asset bundle and that asset bundle is what is listed in the list file. You may also want to check that the Layer of the object is set to Chara. Your object could also be really huge, really tiny, or very off center, try scaling the accessory and moving the camera around to look for it.
+* If your thumbnail appears as a white square make sure you have the thumbnail texture assigned to an asset bundle and the list file is correct.
+* If your item appears correctly but cannot be moved around by the in game adjustment menu, make sure you have a transform named N_move. This is the transform the game manipulates when you modify the in game adjustments.
+
+## Other mod types
+This guide only covers how to create an accessory, but what you've learned here will help you create most any other type of item. Included with the KoikatsuModdingTools project are a set of example projects that contain fully functional mods. Open them and read the readme for details on those particular types of mods. Some details may be different like different list files or item categories but the principles of importing assets, assigning them to asset bundles, and building the mod are the same.
