@@ -70,8 +70,9 @@ Accessories should have a thumbnail which will appear in the character maker. Th
 ![Step 15](https://github.com/IllusionMods/KoikatsuModdingTools/blob/master/Wiki%20Content/ItemPortingGuide/15.png)
 
 Next you need a list file which will indicate to the game what type of item this is and where to add it. Create a .csv file inside a folder at List/Maker, or copy the one from the accessory example project to your mod and edit it. The exact contents of this list are outside the scope of this guide, check the guides on the BepisPlugins wiki for more details.
-https://github.com/IllusionMods/BepisPlugins/wiki/1-Introduction-to-zipmod-format#lists
-https://github.com/IllusionMods/BepisPlugins/wiki/2-How-to-create-a-simple-zipmod#step-4-creating-the-list
+
+* https://github.com/IllusionMods/BepisPlugins/wiki/1-Introduction-to-zipmod-format#lists
+* https://github.com/IllusionMods/BepisPlugins/wiki/2-How-to-create-a-simple-zipmod#step-4-creating-the-list
 
 The MainAB is the AssetBundle you assigned the prefab to, the MainData is the name of the prefab. ThumbAB is the AssetBundle the thumbnail is assigned to, ThumbTex is the name of the image.
 
